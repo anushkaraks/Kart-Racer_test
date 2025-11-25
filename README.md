@@ -18,4 +18,4 @@ This repository contains a test project for a kart racing game.
 
 3. Run the kart racer test scene.
 
-## Play Online: 
+## Play Online: https://anushkaraks.github.io/Kart-Racer_test/
