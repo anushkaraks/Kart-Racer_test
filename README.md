@@ -17,3 +17,5 @@ This repository contains a test project for a kart racing game.
 2. Open the project in your game engine or IDE.
 
 3. Run the kart racer test scene.
+
+## Play Online: 
