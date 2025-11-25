@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galaxy Pixel Kart Racer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <h1 class="pixel-title">KART RACER</h1>
+            <div class="subtitle">COSMIC EDITION</div>
+            <div class="menu-options">
+                <button class="pixel-button" id="single-player-btn">SINGLE PLAYER</button>
+                <button class="pixel-button" id="two-player-btn">2 PLAYER RACE</button>
+                <button class="pixel-button" id="settings-btn">SETTINGS</button>
+            </div>
+            <div class="controls-info">
+                <p>PLAYER 1: ARROW KEYS or WASD</p>
+                <p>PLAYER 2: IJKL</p>
+                <p>PAUSE: ESC or P</p>
+            </div>
+        </div>
+
+        <!-- Settings Menu -->
+        <div id="settings-menu" class="screen">
+            <h2 class="pixel-title small">SETTINGS</h2>
+            <div class="settings-options">
+                <div class="setting-item">
+                    <label>AI DIFFICULTY:</label>
+                    <select id="difficulty-select" class="pixel-select">
+                        <option value="easy">EASY</option>
+                        <option value="medium" selected>MEDIUM</option>
+                        <option value="hard">HARD</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>NUMBER OF LAPS:</label>
+                    <select id="laps-select" class="pixel-select">
+                        <option value="1">1 LAP</option>
+                        <option value="3" selected>3 LAPS</option>
+                        <option value="5">5 LAPS</option>
+                    </select>
+                </div>
+                <div class="setting-item">
+                    <label>SOUND:</label>
+                    <select id="sound-select" class="pixel-select">
+                        <option value="on" selected>ON</option>
+                        <option value="off">OFF</option>
+                    </select>
+                </div>
+            </div>
+            <button class="pixel-button" id="settings-back-btn">BACK</button>
+        </div>
+
+        <!-- Track Selection -->
+        <div id="track-select" class="screen">
+            <h2 class="pixel-title small">SELECT CIRCUIT</h2>
+            <div class="track-grid">
+                <div class="track-card" data-track="oval">
+                    <canvas class="track-preview" id="preview-oval" width="200" height="150"></canvas>
+                    <h3>NEBULA RING</h3>
+                    <p>Cosmic speed circuit</p>
+                </div>
+                <div class="track-card" data-track="figure8">
+                    <canvas class="track-preview" id="preview-figure8" width="200" height="150"></canvas>
+                    <h3>INFINITY VOID</h3>
+                    <p>Crossing dimensions</p>
+                </div>
+                <div class="track-card" data-track="city">
+                    <canvas class="track-preview" id="preview-city" width="200" height="150"></canvas>
+                    <h3>SPACE STATION</h3>
+                    <p>Technical star course</p>
+                </div>
+            </div>
+            <button class="pixel-button" id="track-back-btn">BACK</button>
+        </div>
+
+        <!-- Kart Selection -->
+        <div id="kart-select" class="screen">
+            <h2 class="pixel-title small">SELECT YOUR RACER</h2>
+            <div id="kart-select-container">
+                <!-- Player 1 Selection -->
+                <div class="player-kart-select">
+                    <h3>PLAYER 1</h3>
+                    <div class="kart-grid" id="p1-kart-grid">
+                        <div class="kart-card active" data-kart="speed">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>NOVA RACER</h4>
+                            <div class="stats">
+                                <div class="stat"><span>SPEED:</span><div class="stat-bar"><div style="width:90%"></div></div></div>
+                                <div class="stat"><span>ACCEL:</span><div class="stat-bar"><div style="width:50%"></div></div></div>
+                                <div class="stat"><span>HANDLING:</span><div class="stat-bar"><div style="width:60%"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="kart-card" data-kart="balanced">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>COSMOS</h4>
+                            <div class="stats">
+                                <div class="stat"><span>SPEED:</span><div class="stat-bar"><div style="width:70%"></div></div></div>
+                                <div class="stat"><span>ACCEL:</span><div class="stat-bar"><div style="width:70%"></div></div></div>
+                                <div class="stat"><span>HANDLING:</span><div class="stat-bar"><div style="width:70%"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="kart-card" data-kart="acceleration">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>PHOTON DART</h4>
+                            <div class="stats">
+                                <div class="stat"><span>SPEED:</span><div class="stat-bar"><div style="width:60%"></div></div></div>
+                                <div class="stat"><span>ACCEL:</span><div class="stat-bar"><div style="width:90%"></div></div></div>
+                                <div class="stat"><span>HANDLING:</span><div class="stat-bar"><div style="width:80%"></div></div></div>
+                            </div>
+                        </div>
+                        <div class="kart-card" data-kart="heavy">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>ASTEROID</h4>
+                            <div class="stats">
+                                <div class="stat"><span>SPEED:</span><div class="stat-bar"><div style="width:80%"></div></div></div>
+                                <div class="stat"><span>ACCEL:</span><div class="stat-bar"><div style="width:50%"></div></div></div>
+                                <div class="stat"><span>HANDLING:</span><div class="stat-bar"><div style="width:50%"></div></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Player 2 Selection -->
+                <div class="player-kart-select" id="p2-kart-select" style="display:none;">
+                    <h3>PLAYER 2</h3>
+                    <div class="kart-grid" id="p2-kart-grid">
+                        <div class="kart-card" data-kart="speed">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>NOVA RACER</h4>
+                        </div>
+                        <div class="kart-card active" data-kart="balanced">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>COSMOS</h4>
+                        </div>
+                        <div class="kart-card" data-kart="acceleration">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>PHOTON DART</h4>
+                        </div>
+                        <div class="kart-card" data-kart="heavy">
+                            <canvas class="kart-preview" width="100" height="100"></canvas>
+                            <h4>ASTEROID</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="pixel-button" id="kart-confirm-btn">START RACE</button>
+        </div>
+
+        <!-- Countdown -->
+        <div id="countdown-screen">
+            <div id="countdown-number">3</div>
+        </div>
+
+        <!-- Game HUD -->
+        <div id="hud">
+            <!-- Player 1 HUD -->
+            <div class="player-hud" id="p1-hud">
+                <div class="hud-row">
+                    <div class="hud-item"><span class="hud-label">P1</span></div>
+                    <div class="hud-item"><span class="hud-label">LAP:</span><span id="p1-lap">1/3</span></div>
+                    <div class="hud-item"><span class="hud-label">POS:</span><span id="p1-position">1st</span></div>
+                    <div class="hud-item"><span class="hud-label">TIME:</span><span id="p1-timer">0:00.0</span></div>
+                </div>
+                <div class="hud-row">
+                    <div class="hud-item speed-meter">
+                        <span class="hud-label">SPEED:</span>
+                        <div class="speed-bar-container"><div class="speed-bar" id="p1-speed-bar"></div></div>
+                    </div>
+                    <div class="hud-item"><span id="p1-powerup"></span></div>
+                </div>
+            </div>
+            <!-- Player 2 HUD -->
+            <div class="player-hud" id="p2-hud" style="display:none;">
+                <div class="hud-row">
+                    <div class="hud-item"><span class="hud-label">P2</span></div>
+                    <div class="hud-item"><span class="hud-label">LAP:</span><span id="p2-lap">1/3</span></div>
+                    <div class="hud-item"><span class="hud-label">POS:</span><span id="p2-position">2nd</span></div>
+                    <div class="hud-item"><span class="hud-label">TIME:</span><span id="p2-timer">0:00.0</span></div>
+                </div>
+                <div class="hud-row">
+                    <div class="hud-item speed-meter">
+                        <span class="hud-label">SPEED:</span>
+                        <div class="speed-bar-container"><div class="speed-bar" id="p2-speed-bar"></div></div>
+                    </div>
+                    <div class="hud-item"><span id="p2-powerup"></span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Canvas -->
+        <canvas id="game-canvas"></canvas>
+
+        <!-- Pause Menu -->
+        <div id="pause-menu" class="screen">
+            <h2 class="pixel-title small">PAUSED</h2>
+            <div class="menu-options">
+                <button class="pixel-button" id="resume-btn">RESUME</button>
+                <button class="pixel-button" id="quit-btn">QUIT TO MENU</button>
+            </div>
+        </div>
+
+        <!-- Finish Screen -->
+        <div id="finish-screen" class="screen">
+            <h2 class="pixel-title">RACE COMPLETE!</h2>
+            <div id="race-results"></div>
+            <div class="menu-options">
+                <button class="pixel-button" id="restart-btn">RACE AGAIN</button>
+                <button class="pixel-button" id="menu-btn">MAIN MENU</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
